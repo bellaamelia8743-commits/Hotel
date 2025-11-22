@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Registrasi & Booking Hotel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- HUBUNGKAN CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- ===== HEADER TANPA NAMA HOTEL, TANPA FLIGHTS & TRAINS ===== -->
+  <header>
+    <div class="header-left"></div>
+
+    <nav class="nav-links">
+      <a href="#" class="active">Hotels &amp; Homes</a>
+      <a href="#">Car Rental</a>
+      <a href="#">Things to Do</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn-outline">IDR | ID</button>
+      <button class="btn-outline">Support</button>
+      <button class="btn-solid">Sign in / Register</button>
+    </div>
+  </header>
+
+  <!-- ===== HERO + FORM ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Cari hotel terbaik untuk perjalananmu</h1>
+      <p class="hero-subtitle">
+        Dapatkan diskon spesial &amp; poin reward setiap kali kamu memesan melalui MyTrip.
+      </p>
+
+      <div class="booking-card">
+        <!-- FORM -->
+        <div>
+          <h2>Registrasi &amp; Booking Hotel</h2>
+
+          <form id="bookingForm" class="form-grid">
+            <div class="form-group" style="grid-column: span 2;">
+              <label for="destination" class="required">Tujuan / Kota</label>
+              <input type="text" id="destination" placeholder="Contoh: Jakarta, Bali, Singapura" />
+              <div class="error" id="destError">Tujuan tidak boleh kosong.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="checkIn" class="required">Check-in</label>
+              <input type="date" id="checkIn" />
+              <div class="error" id="checkInError">Pilih tanggal check-in.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="checkOut" class="required">Check-out</label>
+              <input type="date" id="checkOut" />
+              <div class="error" id="checkOutError">Pilih tanggal check-out (setelah check-in).</div>
+            </div>
+
+            <div class="form-group">
+              <label for="roomType">Tipe Kamar</label>
+              <select id="roomType">
+                <option value="Standard">Standard</option>
+                <option value="Deluxe">Deluxe</option>
+                <option value="Suite">Suite</option>
+                <option value="Family">Family Room</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="bedType">Tipe Kasur</label>
+              <select id="bedType">
+                <option value="Single">Single</option>
+                <option value="Double">Double</option>
+                <option value="Twin">Twin</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Jumlah Tamu</label>
+              <div class="guest-row">
+                <span style="font-size:0.82rem;">Dewasa</span>
+                <div class="stepper">
+                  <button type="button" data-step="adult" data-dir="-1">-</button>
+                  <span id="adultCount">2</span>
+                  <button type="button" data-step="adult" data-dir="1">+</button>
+                </div>
+
+                <span style="font-size:0.82rem;">Anak</span>
+                <div class="stepper">
+                  <button type="button" data-step="child" data-dir="-1">-</button>
+                  <span id="childCount">0</span>
+                  <button type="button" data-step="child" data-dir="1">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="rooms">Jumlah Kamar</label>
+              <input type="number" id="rooms" min="1" value="1" />
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="required">Email</label>
+              <input type="email" id="email" placeholder="nama@email.com" />
+              <div class="error" id="emailError">Masukkan email yang valid.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">No. Telepon</label>
+              <input type="tel" id="phone" placeholder="+62..." />
+            </div>
+
+            <div class="form-group" style="grid-column: span 2;">
+              <label for="request">Permintaan Khusus</label>
+              <input type="text" id="request" placeholder="Contoh: high floor, non-smoking, dll." />
+            </div>
+
+            <div class="form-group" style="grid-column: span 2;">
+              <label for="promo">Kode Promo</label>
+              <input type="text" id="promo" placeholder="Opsional" />
+            </div>
+
+            <div style="grid-column: span 2; margin-top: 6px;">
+              <label style="font-size:0.8rem;">
+                <input type="checkbox" id="agree" />
+                Saya setuju dengan Syarat &amp; Ketentuan.
+              </label>
+              <div class="error" id="agreeError">Kamu harus menyetujui S&amp;K untuk melanjutkan.</div>
+            </div>
+          </form>
+        </div>
+
+        <!-- SIDE PANEL -->
+        <aside class="side-panel">
+          <div>
+            <h3>Selamat datang! Dapatkan diskon hingga 10%</h3>
+            <p class="price-hint">
+              Daftar &amp; booking sekarang untuk mengaktifkan promo member baru.
+            </p>
+
+            <div class="benefit-item">
+              <div class="benefit-badge">✓</div>
+              <div>
+                Harga eksklusif member
+                <div class="price-hint">Lebih murah dibandingkan tamu biasa.</div>
+              </div>
+            </div>
+
+            <div class="benefit-item">
+              <div class="benefit-badge">✓</div>
+              <div>
+                Dapatkan poin &amp; cashback
+                <div class="price-hint">Tukar dengan diskon pesanan berikutnya.</div>
+              </div>
+            </div>
+
+            <div class="benefit-item">
+              <div class="benefit-badge">✓</div>
+              <div>
+                Layanan CS 24/7
+                <div class="price-hint">Kami siap bantu selama perjalananmu.</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <button class="btn-primary" id="submitBtn">
+              Cari &amp; Registrasi Sekarang
+            </button>
+
+            <div class="side-footer">
+              <span>Tanpa biaya pemesanan</span>
+              <span>Pembayaran aman 🔒</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // Stepper tamu
+    const adultSpan = document.getElementById("adultCount");
+    const childSpan = document.getElementById("childCount");
+
+    document.querySelectorAll(".stepper button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const step = btn.dataset.step; // adult / child
+        const dir = Number(btn.dataset.dir); // +1 / -1
+        const span = step === "adult" ? adultSpan : childSpan;
+        let value = Number(span.textContent) + dir;
+        if (value < 0) value = 0;
+        if (step === "adult" && value === 0) value = 1; // minimal 1 dewasa
+        span.textContent = value;
+      });
+    });
+
+    const submitBtn = document.getElementById("submitBtn");
+    const bookingForm = document.getElementById("bookingForm");
+
+    submitBtn.addEventListener("click", () => {
+      const destination = document.getElementById("destination").value.trim();
+      const checkIn = document.getElementById("checkIn").value;
+      const checkOut = document.getElementById("checkOut").value;
+      const email = document.getElementById("email").value.trim();
+      const rooms = document.getElementById("rooms").value;
+      const roomType = document.getElementById("roomType").value;
+      const bedType = document.getElementById("bedType").value;
+      const promo = document.getElementById("promo").value.trim();
+      const agree = document.getElementById("agree").checked;
+
+      let isValid = true;
+
+      // Reset error message
+      document.querySelectorAll(".error").forEach((el) => (el.style.display = "none"));
+
+      if (!destination) {
+        document.getElementById("destError").style.display = "block";
+        isValid = false;
+      }
+
+      if (!checkIn) {
+        document.getElementById("checkInError").style.display = "block";
+        isValid = false;
+      }
+
+      if (!checkOut || (checkIn && checkOut <= checkIn)) {
+        document.getElementById("checkOutError").style.display = "block";
+        isValid = false;
+      }
+
+      if (!email || !email.includes("@")) {
+        document.getElementById("emailError").style.display = "block";
+        isValid = false;
+      }
+
+      if (!agree) {
+        document.getElementById("agreeError").style.display = "block";
+        isValid = false;
+      }
+
+      if (!isValid) return;
+
+      // Kalau valid, tampilkan ringkasan booking
+      const nights =
+        (new Date(checkOut).getTime() - new Date(checkIn).getTime()) /
+        (1000 * 60 * 60 * 24);
+
+      const summary = `
+Ringkasan Booking:
+-----------------------------
+Tujuan       : ${destination}
+Tanggal      : ${checkIn} sampai ${checkOut} (${nights} malam)
+Kamar        : ${rooms}x ${roomType} - ${bedType}
+Tamu         : ${adultSpan.textContent} dewasa, ${childSpan.textContent} anak
+Kode Promo   : ${promo || "-"}
+Email        : ${email}
+
+Data registrasi ini hanya simulasi.
+      `;
+
+      alert(summary);
+      bookingForm.reset();
+      adultSpan.textContent = "2";
+      childSpan.textContent = "0";
+    });
+  </script>
+</body>
+</html>
